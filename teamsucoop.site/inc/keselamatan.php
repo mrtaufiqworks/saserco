@@ -107,7 +107,7 @@ function hash_kata_laluan(string $kl): string
 }
 
 const KATA_LALUAN_LEMAH = ['password', 'katalaluan', 'kata laluan', 'qwerty', 'abc123', '123456', '1234567890', 'iloveyou',
-    'admin', 'saserco', 'saseroba', 'koperasi', 'malaysia', 'welcome', 'letmein', 'rahsia', 'sayang', 'bismillah',
+    'admin', 'saserco', 'contoh', 'koperasi', 'malaysia', 'welcome', 'letmein', 'rahsia', 'sayang', 'bismillah',
     'p@ssw0rd', 'passw0rd', 'qwertyuiop', 'asdfghjkl', 'zxcvbnm', '11111111', '00000000', '12345678'];
 
 // Pulangkan mesej ralat, atau null jika kata laluan memenuhi dasar
