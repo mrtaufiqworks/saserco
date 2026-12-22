@@ -1,0 +1,44 @@
+# ===== SASERCO - keselamatan asas =====
+Options -Indexes
+ServerSignature Off
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    # Paksa HTTPS (kecuali di komputer sendiri / localhost)
+    RewriteCond %{HTTPS} off
+    RewriteCond %{HTTP:X-Forwarded-Proto} !https
+    RewriteCond %{HTTP_HOST} !^(localhost|127\.0\.0\.1)(:\d+)?$ [NC]
+    RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+    # ---- URL bersih (tanpa .php) ----
+    # /index.php -> /
+    RewriteCond %{THE_REQUEST} ^GET\s([^\s?]*/)index\.php[\s?] [NC]
+    RewriteRule ^ %1 [R=301,L]
+    # /nama.php -> /nama (hanya bila pelayar membuka halaman; fetch & POST tidak disentuh)
+    RewriteCond %{REQUEST_METHOD} =GET
+    RewriteCond %{HTTP:Sec-Fetch-Dest} ^(document)?$
+    RewriteCond %{THE_REQUEST} ^GET\s([^\s?]*?)\.php[\s?] [NC]
+    RewriteRule ^ %1 [R=301,L]
+    # /nama -> nama.php (dalaman, URL kekal bersih)
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{REQUEST_FILENAME}.php -f
+    RewriteRule ^([a-z0-9_]+)$ $1.php [L]
+</IfModule>
+
+# Fail yang tidak patut dibuka dari pelayar
+<FilesMatch "(?i)\.(txt|md|sql|log|bak|ini|sh|zip|gz|env|json)$">
+    Require all denied
+</FilesMatch>
+<FilesMatch "^(saserco-rahsia\.php|config\.php)$">
+    Require all denied
+</FilesMatch>
+<FilesMatch "^\.">
+    Require all denied
+</FilesMatch>
+
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set Referrer-Policy "same-origin"
+</IfModule>

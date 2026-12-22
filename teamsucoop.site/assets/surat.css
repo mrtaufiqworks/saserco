@@ -1,0 +1,100 @@
+/* Templat surat rasmi A4 - meniru format Word asal (Times New Roman 12pt, margin 1 inci) */
+@page { size: A4; margin: 0; }
+html, body { margin: 0; padding: 0; }
+body.cetak-surat { background: #e9ecea; }
+
+.halaman {
+  position: relative; box-sizing: border-box; overflow: hidden;
+  width: 210mm; height: 297mm; margin: 0 auto; background: #fff;
+  padding: 54pt 72pt 36pt; color: #000;
+  font-family: "Times New Roman", Times, serif; font-size: 12pt; line-height: 1.15;
+}
+/* jalur emas atas & bawah - pada SETIAP halaman */
+.halaman::before, .halaman::after { -webkit-print-color-adjust: exact; print-color-adjust: exact; content: ""; position: absolute; left: 0; right: 0; background: var(--jalur, #BF8F17); }
+.halaman::before { top: 0; height: 7pt; }
+.halaman::after { bottom: 1pt; height: 10pt; }
+.surat { position: relative; height: 100%; display: flow-root; }
+#sumber { position: absolute; left: -9999px; top: 0; width: 210mm; visibility: hidden; }
+
+.surat p { margin: 0 0 13.8pt; text-align: justify; }
+/* kop hanya di halaman 1; naik ke 8pt dari atas (ruang-atas 54pt - 46pt) */
+.surat .kop { display: block; width: 432pt; max-width: none; height: 100pt; margin: -46pt 0 12pt 50%; transform: translateX(-50%); }
+.surat table { border-collapse: collapse; font-size: inherit; }
+.surat td { padding: 0; vertical-align: top; }
+.surat .ruj { margin-bottom: 13.8pt; }
+.surat .ruj td:first-child { width: 72pt; }
+.surat .penerima { margin-bottom: 16pt; text-align: left; }
+.surat .tajuk { border-bottom: 1pt solid #000; padding-bottom: 1pt; margin-bottom: 15pt; text-align: left; }
+.surat .nom span { display: inline-block; width: 36pt; }
+.surat .butiran { margin: 0 0 13.8pt 72pt; }
+.surat .butiran td:nth-child(1) { width: 108pt; }
+.surat .butiran td:nth-child(2) { width: 36pt; }
+.surat .agenda { list-style: lower-alpha; margin: 0 0 13.8pt; padding-left: 72pt; text-align: justify; }
+.surat .agenda li { padding-left: 0; }
+.surat .agenda li::marker { content: counter(list-item, lower-alpha) ".  "; }
+.surat .tt { position: relative; page-break-inside: avoid; break-inside: avoid; }
+.surat .tt p { margin-bottom: 0; }
+.surat .ruang-tt { position: relative; height: 42pt; }
+.surat .ruang-tt img { position: absolute; left: 62pt; top: -24pt; height: 108pt; max-width: 190pt; object-fit: contain; object-position: left center; }
+.surat .garis-tt { width: 294pt; border-bottom: 1pt solid #000; margin-bottom: 4pt; }
+.surat .pnt { position: relative; text-align: left; }
+.surat .sk { margin-top: 13.8pt; }
+.surat .sk td:first-child { width: 36pt; }
+.belum-isi { color: #b3261e; background: #fde8e6; font-style: italic; }
+
+/* bar alat (skrin sahaja) */
+.bar-alat { position: sticky; top: 0; z-index: 5; display: flex; gap: 10px; align-items: center; justify-content: center; flex-wrap: wrap;
+  padding: 10px; background: #0a4f42; font: 14px "Segoe UI", system-ui, sans-serif; color: #fff; }
+.bar-alat a, .bar-alat button { font: inherit; color: #fff; background: rgba(255,255,255,.15); border: 0; border-radius: 6px; padding: 8px 14px; cursor: pointer; text-decoration: none; }
+.bar-alat button.utama { background: #fff; color: #0a4f42; font-weight: 600; }
+.bar-alat .nota { font-size: 12px; opacity: .8; }
+@media screen { .cetak-surat .halaman { margin: 20px auto; box-shadow: 0 2px 16px rgba(0,0,0,.15); } }
+@media screen { .pratonton .halaman + .halaman { margin-top: 14px; } }
+@media screen and (max-width: 800px) { .cetak-surat .halaman { margin: 0 auto; transform-origin: top left; } }
+@media print {
+  .bar-alat { display: none !important; }
+  body.cetak-surat, body.pratonton { background: #fff; }
+  .halaman { margin: 0 !important; box-shadow: none !important; break-after: page; }
+  .halaman:last-child { break-after: auto; }
+  .belum-isi { background: none; }
+}
+/* mod pratonton dalam iframe */
+body.pratonton { background: #d9dedb; margin: 0; }
+body.pratonton .halaman { margin: 0; box-shadow: none; }
+
+/* ---------------- Minit mesyuarat ---------------- */
+.halaman.minit { padding-bottom: 54pt; }
+.kaki-alamat { position: absolute; left: 72pt; right: 72pt; bottom: 17pt; text-align: center;
+  font: 9pt/1.25 Calibri, Carlito, "Segoe UI", Arial, sans-serif; color: #333; }
+.no-hal { position: absolute; left: 0; right: 0; bottom: 20pt; text-align: center; font-size: 10pt; }
+.minit .ruj { margin-bottom: 13.8pt; }
+.minit .ruj td:first-child { width: 72pt; }
+.minit .tajuk { margin-bottom: 13.8pt; }
+.minit .butiran { margin: 0 0 18pt 36pt; }
+.minit .butiran td:nth-child(1) { width: 72pt; }
+.minit .butiran td:nth-child(2) { width: 14pt; }
+.minit .tajuk-agenda { font-weight: bold; margin: 4pt 0 8pt; text-align: left; }
+.minit .kehadiran { margin: 0 0 13.8pt 36pt; }
+.minit .kehadiran td { padding: 0 0 1pt; }
+.minit .kehadiran td.bil { width: 24pt; }
+.minit .kehadiran td:nth-child(2) { width: 230pt; }
+.minit .kehadiran td.no { padding-left: 8pt; white-space: nowrap; }
+.minit .sub { padding-left: 36pt; text-indent: -36pt; }
+.minit .sub span { display: inline-block; width: 36pt; text-indent: 0; }
+.minit ol.roman { list-style: lower-roman; margin: -6pt 0 13.8pt; padding-left: 72pt; }
+.minit ol.roman li { padding-left: 4pt; margin-bottom: 1pt; text-align: justify; }
+.minit .usul { margin: 0 0 13.8pt; }
+.minit .usul td { padding: 0 0 1pt; }
+.minit .usul td:first-child { width: 108pt; font-weight: bold; }
+.minit .usul td:nth-child(2) { width: 14pt; }
+.minit .label-tindakan { margin-bottom: 4pt; }
+.minit .tindakan-minit { text-align: right; margin-top: -6pt; }
+.minit table.tindakan { width: 100%; margin-bottom: 13.8pt; }
+.minit table.tindakan th, .minit table.tindakan td { border: 0.75pt solid #000; padding: 3pt 6pt; text-align: left; vertical-align: top; }
+.minit table.tindakan th { font-weight: bold; background: #f2ecd9; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.minit table.tindakan td:first-child, .minit table.tindakan th:first-child { width: 110pt; }
+.minit .tt-dua { display: flex; gap: 36pt; break-inside: avoid; page-break-inside: avoid; margin-top: 4pt; }
+.minit .tt-dua > div { flex: 1; position: relative; }
+.minit .tt-dua p { margin-bottom: 0; text-align: left; }
+.minit .tt-dua .garis-tt { width: 190pt; border-bottom: 1pt dotted #000; }
+.minit .tt-dua .ruang-tt img { left: 20pt; }

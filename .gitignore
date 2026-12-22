@@ -1,0 +1,26 @@
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+!.env.*.example
+zz_LOGIN-INFO.txt
+error_log
+*.log
+.DS_Store
+Thumbs.db
+__pycache__/
+*.pyc
+node_modules/
+/saserco-rahsia.php
+/teamsucoop.site/simpanan/dokumen/**
+!/teamsucoop.site/simpanan/dokumen/**/
+!/teamsucoop.site/simpanan/dokumen/**/.gitkeep
+!/teamsucoop.site/simpanan/dokumen/**/.htaccess
+/teamsucoop.site/simpanan/surat/**
+!/teamsucoop.site/simpanan/surat/**/
+!/teamsucoop.site/simpanan/surat/**/.gitkeep
+!/teamsucoop.site/simpanan/surat/**/.htaccess
+/teamsucoop.site/simpanan/tmp/**
+!/teamsucoop.site/simpanan/tmp/**/
+!/teamsucoop.site/simpanan/tmp/**/.gitkeep
+!/teamsucoop.site/simpanan/tmp/**/.htaccess
