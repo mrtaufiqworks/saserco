@@ -4,7 +4,7 @@
  * Semua ahli, No. KP, telefon, akaun bank adalah rekaan.
  */
 if (PHP_SAPI !== 'cli') { http_response_code(404); exit; }
-$web = __DIR__ . '/teamsucoop.site';
+$web = __DIR__ . '/website';
 require $web . '/config.php';
 require_once $web . '/inc/keselamatan.php';
 
@@ -74,7 +74,7 @@ foreach ($nama as $i => $n) {
 }
 $p->exec("INSERT INTO tetapan_tahunan (tahun, kadar_dividen, jumlah_honorarium_alk) VALUES (2024, 5.00, 1200.00), (2025, 5.50, 1500.00)");
 
-$info = "SASERCO - akaun DEMO (localhost, data dummy)\nLaman: http://localhost/zz_saserco/teamsucoop.site/\n\n"
+$info = "SASERCO - akaun DEMO (localhost, data dummy)\nLaman: http://localhost/zz_saserco/website/\n\n"
       . "Admin     : admin_demo / $KL\nPemerhati : pemerhati_demo / $KL\n\n"
       . "2FA (wajib): dalam Google/Microsoft Authenticator pilih 'Masukkan kunci persediaan' dan taip: $TOTP\n"
       . "(rahsia 2FA demo ini sama untuk kedua-dua akaun demo)\n";

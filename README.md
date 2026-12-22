@@ -29,7 +29,7 @@ The system brings a cooperative secretary's work into one place: member records,
 ## Project structure
 
 ```
-teamsucoop.site/   web root
+website/           web root
   inc/             database, encryption, security, documents
   assets/          CSS, JavaScript, fonts, sample letterhead
   simpanan/        encrypted files (empty)
@@ -46,7 +46,7 @@ git clone <repository-url> C:\xampp\htdocs\zz_saserco
 
 1. Start **Apache** and **MySQL** in the XAMPP Control Panel.
 2. Run `zz_setup.bat`. It creates the `zz_saserco` database, new local keys and fictional members.
-3. Open <http://localhost/zz_saserco/teamsucoop.site/>.
+3. Open <http://localhost/zz_saserco/website/>.
 
 ## Demo accounts
 

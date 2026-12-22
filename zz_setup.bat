@@ -29,7 +29,7 @@ echo [2] Cipta jadual + data dummy...
 "%PHP%" zz_demo_seed.php
 if errorlevel 1 ( echo [X] Setup gagal - lihat mesej di atas. & pause & exit /b 1 )
 echo.
-echo SIAP. Pastikan Apache Start, kemudian buka http://localhost/zz_saserco/teamsucoop.site/
+echo SIAP. Pastikan Apache Start, kemudian buka http://localhost/zz_saserco/website/
 start "" notepad "%CD%\zz_LOGIN-INFO.txt"
-start "" http://localhost/zz_saserco/teamsucoop.site/
+start "" http://localhost/zz_saserco/website/
 pause
